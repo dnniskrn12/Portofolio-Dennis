@@ -441,6 +441,53 @@ html.skip-loader .hero-anim { animation-delay: var(--d, 0ms); }
 .project-card:hover .project-more { text-decoration-color: var(--accent); color: var(--accent); }
 .projects-cta { margin-top: 2.5rem; }
 
+/* ---------- Sertifikat ---------- */
+.cert { outline-offset: 6px; }
+.cert-track {
+  display: flex; gap: 1.5rem; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  padding: .4rem .2rem 1.6rem; margin: -.4rem -.2rem 0;
+}
+.cert-track::-webkit-scrollbar { display: none; }
+.cert-track.drag { scroll-snap-type: none; user-select: none; }
+.cert-card {
+  flex: 0 0 clamp(280px, 58%, 640px); scroll-snap-align: start; scroll-snap-stop: always;
+  display: flex; flex-direction: column;
+  transition: transform .4s cubic-bezier(.2, .8, .2, 1), box-shadow .4s;
+}
+.cert-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.cert-img {
+  position: relative; flex: none; overflow: hidden; aspect-ratio: 3 / 2; display: grid; place-items: center;
+  background-color: color-mix(in srgb, var(--c1) 9%, var(--surface-2));
+  background-image: radial-gradient(color-mix(in srgb, var(--c1) 22%, transparent) 1.2px, transparent 1.2px);
+  background-size: 16px 16px; border-bottom: 1px solid var(--border);
+}
+.cert-img img {
+  position: absolute; inset: 1.1rem; width: calc(100% - 2.2rem); height: calc(100% - 2.2rem);
+  object-fit: contain; border-radius: 4px;
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, .35); user-select: none; -webkit-user-drag: none;
+}
+.cert-ph { display: none; place-items: center; align-content: center; gap: .6rem; color: color-mix(in srgb, var(--c1) 70%, var(--text)); }
+.cert-ph i { font-size: 2.6rem; }
+.cert-ph em { font: 500 .78rem var(--mono); font-style: normal; color: var(--muted); }
+.cert-img.no-img .cert-ph { display: grid; }
+.cert-card figcaption { flex: 1; align-content: start; display: grid; gap: .45rem; padding: 1.3rem 1.5rem 1.6rem; }
+.cert-year { justify-self: start; font: 500 .74rem var(--mono); color: var(--accent); }
+.cert-card h3 { font: 700 1.05rem/1.4 var(--mono); letter-spacing: -.02em; }
+.cert-card p { color: var(--muted); font-size: .92rem; }
+
+.cert-controls { display: flex; align-items: center; gap: 1.1rem; }
+.cert-controls[hidden] { display: none; }
+.cert-count { flex: none; font: 500 .8rem var(--mono); color: var(--muted); min-width: 3.2rem; }
+.cert-progress { flex: 1; height: 3px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.cert-progress span { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(var(--p, .5)); transition: transform .3s; }
+.cert-btn {
+  flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--border-strong); transition: background-color .25s, color .25s, border-color .25s, opacity .25s, transform .25s;
+}
+.cert-btn:hover:not(:disabled) { background: var(--text); color: var(--bg); border-color: var(--text); transform: scale(1.06); }
+.cert-btn:disabled { opacity: .35; cursor: default; }
+
 /* ---------- Keahlian ---------- */
 .skill-list { border-bottom: 1px solid var(--border); }
 .skill-row {

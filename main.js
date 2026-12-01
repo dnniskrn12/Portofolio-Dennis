@@ -227,6 +227,84 @@
     });
   });
 
+/* =========================================================
+     Sertifikat: carousel yang bisa digeser
+     ========================================================= */
+  const cert = $('.cert');
+  if (cert) {
+    const track = $('.cert-track', cert);
+    const slides = $$('.cert-card', track);
+    const controls = $('.cert-controls', cert);
+    const prevB = $('.cert-btn.prev', cert);
+    const nextB = $('.cert-btn.next', cert);
+    const countEl = $('.cert-count', cert);
+    const bar = $('.cert-progress span', cert);
+    let cur = 0;
+
+    const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const nearest = () => {
+      let best = 0, d = Infinity;
+      slides.forEach((s, k) => {
+        const diff = Math.abs(s.offsetLeft - track.offsetLeft - track.scrollLeft);
+        if (diff < d) { d = diff; best = k; }
+      });
+      return best;
+    };
+    const stepTo = (k) => {
+      k = Math.max(0, Math.min(slides.length - 1, k));
+      track.scrollTo({ left: slides[k].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+    };
+
+    function update() {
+      const scrollable = track.scrollWidth > track.clientWidth + 4;
+      controls.hidden = !scrollable && slides.length < 2;
+      cur = atEnd() && track.scrollLeft > 0 ? slides.length - 1 : nearest();
+      countEl.textContent = `${cur + 1} / ${slides.length}`;
+      const p = track.scrollWidth ? (track.scrollLeft + track.clientWidth) / track.scrollWidth : 1;
+      bar.style.setProperty('--p', Math.min(1, Math.max(0.05, p)).toFixed(3));
+      prevB.disabled = track.scrollLeft <= 2;
+      nextB.disabled = atEnd();
+    }
+    update();
+
+    let ticking2 = false;
+    track.addEventListener('scroll', () => {
+      if (!ticking2) { ticking2 = true; requestAnimationFrame(() => { update(); ticking2 = false; }); }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+
+    prevB.addEventListener('click', () => stepTo(cur - 1));
+    nextB.addEventListener('click', () => stepTo(cur + 1));
+    cert.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); stepTo(cur - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); stepTo(cur + 1); }
+    });
+
+    // Geser dengan mouse (sentuhan sudah bawaan browser)
+    let drag = null;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      drag = { x: e.clientX, left: track.scrollLeft, dx: 0, start: cur };
+      track.classList.add('drag');
+      track.setPointerCapture(e.pointerId);
+    });
+    track.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      drag.dx = e.clientX - drag.x;
+      track.scrollLeft = drag.left - drag.dx;
+    });
+    const endDrag = () => {
+      if (!drag) return;
+      const { dx, start } = drag;
+      drag = null;
+      track.classList.remove('drag');
+      stepTo(Math.abs(dx) > 60 ? start + (dx < 0 ? 1 : -1) : nearest());
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+  }
+
   /* =========================================================
      Toast, salin email/nomor, dan formulir kontak
      ========================================================= */

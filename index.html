@@ -17,12 +17,12 @@
       var r = document.documentElement;
       r.classList.add('js');
       var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) { }
+      try {t = localStorage.getItem('theme');} catch (e) { }
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
       r.setAttribute('data-theme', t);
-      try { if (sessionStorage.getItem('seen')) r.classList.add('skip-loader'); } catch (e) { }
+      try {if (sessionStorage.getItem('seen')) r.classList.add('skip-loader');} catch (e) { }
     })();
   </script>
 
@@ -64,7 +64,7 @@
           <li><a href="#about"><i class="fa-solid fa-user"></i><span>About Me</span></a></li>
           <li><a href="#journey"><i class="fa-solid fa-route"></i><span>Experience</span></a></li>
           <li><a href="#projects"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
-          <li><a href="#skills"><i class="fa-solid fa-layer-group"></i><span>Skills</span></a></li>
+          <li><a href="#certificate"><i class="fa-solid fa-award""></i><span>Certificate</span></a></li>
           <li><a href="#contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
         </ul>
       </div>
@@ -84,7 +84,7 @@
             dan kolaborasi
             baru</p>
 
-          <h1 class="hero-anim" style="--d:120ms">Dennis<br>Ma'rifatul<br>Kurnia</h1>
+          <h1 class="hero-anim" style="--d:120ms">Dennis Ma'rifatul<br>Kurnia</h1>
 
           <p class="role hero-anim" style="--d:240ms"><span class="role-prompt">&gt;</span> <span id="typed"
               class="typed">Full-stack Web Developer</span></p>
@@ -121,7 +121,7 @@
             <span class="handle tl"></span><span class="handle tr"></span>
             <span class="handle bl"></span><span class="handle br"></span>
             <div class="photo" data-cursor="Halo!">
-              <img src="images/img2.jpg" alt="Foto Dennis Ma'rifatul Kurnia"
+              <img src="images/image.png" alt="Foto Dennis Ma'rifatul Kurnia"
                 onerror="this.parentElement.classList.add('no-photo'); this.remove();">
               <span class="photo-fallback" aria-hidden="true">DK</span>
             </div>
@@ -241,12 +241,12 @@
       </div>
     </section>
 
-    <!-- ================= PERJALANAN ================= -->
+    <!-- ================= EXPERIENCE ================= -->
     <section class="section" id="journey">
       <div class="container">
         <div class="section-head">
-          <h2>Perjalanan</h2>
-          <p class="lead">Pendidikan, organisasi, dan pencapaian yang membentuk cara saya bekerja.</p>
+          <h2>Experience</h2>
+          <p class="lead">Pendidikan dan Pengalaman bekerja saya.</p>
         </div>
 
         <div class="journey-grid">
@@ -258,79 +258,59 @@
                 <time>Agustus 2022 - Sekarang</time>
                 <h4>S1 Sistem Informasi</h4>
                 <p class="tl-org">Universitas Nusantara PGRI Kediri, Fakultas Teknik dan Ilmu Komputer</p>
-                <p>IPK sementara 3.89/4.00 (Semester 7).</p>
-                <div class="tags">
+                <p>IPK : 3.91/4.00 (Cum-Laude)</p>
+                <!-- <div class="tags">
                   <span class="chip">Perancangan UI/UX</span><span class="chip">Data Warehouse</span><span
                     class="chip">Data Mining</span>
                   <span class="chip">Pemrograman Web</span><span class="chip">Pemrograman Mobile</span><span
                     class="chip">Analisis Proses Bisnis</span>
                   <span class="chip">Sistem Informasi Manajemen</span><span class="chip">Manajemen Proyek SI</span><span
                     class="chip">Pengembangan Sistem Informasi</span>
-                </div>
+                </div> -->
               </li>
               <li class="tl-item">
                 <span class="tl-dot"></span>
                 <time>Januari 2024 - Juni 2024</time>
                 <h4>Pertukaran Mahasiswa Merdeka (PMM) Batch 4</h4>
                 <p class="tl-org">Universitas Sriwijaya, Fakultas Ilmu Komputer, Sistem Informasi</p>
-                <p>IPS 4.00/4.00 (Semester 4). Fokus pada pengembangan kompetensi di bidang Sistem Informasi.</p>
+                <p>IPS 4.00/4.00 (Semester 4)</p>
               </li>
             </ol>
           </div>
 
           <div>
-            <h3 class="col-title"><i class="fa-solid fa-users"></i> Organisasi &amp; kepanitiaan</h3>
+            <h3 class="col-title"><i class="fa-solid fa-users"></i> Pengalaman Kerja</h3>
             <ol class="timeline">
               <li class="tl-item">
                 <span class="tl-dot"></span>
-                <time>Mei 2024</time>
-                <h4>Anggota Divisi Acara, Kontribusi Sosial Pertukaran Mahasiswa</h4>
-                <p class="tl-org">Universitas Sriwijaya</p>
-                <p>Merencanakan dan mengelola rangkaian acara, termasuk seminar dengan 150+ peserta, serta berkoordinasi
-                  dengan tim logistik dan pihak eksternal.</p>
+                <time>Desember 2024 - Oktober 2026</time>
+                <h4>Operator IT</h4>
+                <p class="tl-org">CV. Jago Nusantara</p>
+                <p>Mengoperasikan sistem digital scoring pertandingan dan memastikan proses pencatatan skor berjalan
+                  akurat dan Memantau perangkat serta mendukung kelancaran operasional kegiatan.</p>
               </li>
               <li class="tl-item">
                 <span class="tl-dot"></span>
-                <time>Januari 2023</time>
-                <h4>Ketua Divisi Publikasi, Dekorasi, dan Dokumentasi, Expo Campus</h4>
-                <p class="tl-org">Forum Ikatan Alumni (FIA) MAN 4 Kediri</p>
-                <p>Memimpin tim 3 orang untuk publikasi, dekorasi venue, dan dokumentasi acara dengan 350+ pengunjung.
-                  Konten visual dibuat dengan Canva.</p>
-              </li>
-              <li class="tl-item">
-                <span class="tl-dot"></span>
-                <time>September 2020 - Agustus 2021</time>
-                <h4>Ketua Ekstrakurikuler Pramuka (Pradana Putri)</h4>
-                <p class="tl-org">MAN 4 Kediri</p>
-                <p>Memimpin kegiatan Pramuka dengan 350+ siswa, mengelola program tahunan (perkemahan, pelantikan,
-                  lomba), dan melatih 40 anggota inti untuk lomba.</p>
+                <time>Agustus 2025 - September 2025</time>
+                <h4>Web Development</h4>
+                <p class="tl-org">Dinas Komunikasi dan Informatika (DISKOMINFO) Kota Kediri</p>
+                <p>Mengembangkan sistem kepegawaian non-ASN (SEKAWAN) menggunakan Laravel dan Tailwind CSS dan
+                  Mengimplementasikan fitur pengelolaan data pegawai, magang, SK, sertifikat, dan dashboard multi-role.
+                </p>
               </li>
             </ol>
           </div>
         </div>
-
-        <h3 class="col-title awards-title"><i class="fa-solid fa-trophy"></i> Prestasi</h3>
-        <ul class="awards">
-          <li>
-            <time>2025</time>
-            <p><strong>Finalis Nasional</strong> Lomba Festival Kreativitas Mahasiswa Teknik Elektro dan Informatika
-              (FESMARO), kategori Infografis Statistik dan Data Sains.</p>
-          </li>
-          <li>
-            <time>2024</time>
-            <p><strong>Peserta Pertukaran Mahasiswa Merdeka (PMM) Batch 4</strong> di Universitas Sriwijaya, Sumatera
-              Selatan.</p>
-          </li>
-        </ul>
       </div>
     </section>
 
-    <!-- ================= PROYEK ================= -->
+    <!-- ================= PROJECT ================= -->
     <section class="section" id="projects">
       <div class="container">
         <div class="section-head">
-          <h2>Proyek</h2>
-          <p class="lead">Enam proyek dari kuliah, instansi, dan tim. Klik kartu untuk melihat foto tampilan, peran, dan
+          <h2>Project</h2>
+          <p class="lead">Beberapa project dari kuliah, instansi, dan tim. Klik kartu untuk melihat foto tampilan,
+            peran, dan
             detailnya.</p>
         </div>
 
@@ -435,14 +415,107 @@
       </div>
     </section>
 
-    <!-- ================= KEAHLIAN ================= -->
-    <section class="section" id="skills">
+    <!-- ================= CERTIFICATE & SKILLS ================= -->
+    <section class="section" id="certificate">
       <div class="container">
         <div class="section-head">
-          <h2>Keahlian</h2>
-          <p class="lead">Teknologi dan alat yang saya pakai dalam proyek-proyek di atas.</p>
+          <h2>Certificate & Skills</h2>
+          <p class="lead">Sertifikat Prestasi, Pelatilah dan Keahlian yang saya miliki.</p>
         </div>
+        <!-- ================= SERTIFIKAT ================= -->
+        <div class="cert" role="region" aria-roledescription="carousel" aria-label="Sertifikat" tabindex="0">
+          <div class="cert-track" data-cursor="Geser">
+            <!-- Tambah sertifikat: salin satu <figure> ini, ganti gambar dan teksnya. Gambar taruh di images/sertifikat/ -->
+            <figure class="card glow cert-card" style="--c1:#0f766e">
+              <div class="cert-img">
+                <img src="images/certificate/Sertifikat RHSA I_page-0001.jpg" alt="Sertifikat Pelatihan Redhat I"
+                  draggable="false" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+                <span class="cert-ph" aria-hidden="true"><i class="fa-solid fa-award"></i><em>Foto
+                    sertifikat</em></span>
+              </div>
+              <figcaption>
+                <span class="cert-year">2026</span>
+                <h3>Red Hat System Administration I</h3>
+                <p>Pelatihan Red Hat Academy</p>
+              </figcaption>
+            </figure>
 
+           <figure class="card glow cert-card" style="--c1:#0f766e">
+              <div class="cert-img">
+                <img src="images/certificate/Sertifikat RHSA II_page-0001.jpg" alt="Sertifikat Pelatihan Redhat I"
+                  draggable="false" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+                <span class="cert-ph" aria-hidden="true"><i class="fa-solid fa-award"></i><em>Foto
+                    sertifikat</em></span>
+              </div>
+              <figcaption>
+                <span class="cert-year">2026</span>
+                <h3>Red Hat System Administration II</h3>
+                <p>Pelatihan Red Hat Academy</p>
+              </figcaption>
+            </figure>
+
+           <figure class="card glow cert-card" style="--c1:#0f766e">
+              <div class="cert-img">
+                <img src="images/certificate/Sertifikat HAKI Fiks_page-0001.jpg" alt="Sertifikat HAKI AwakeLens"
+                  draggable="false" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+                <span class="cert-ph" aria-hidden="true"><i class="fa-solid fa-award"></i><em>Foto
+                    sertifikat</em></span>
+              </div>
+              <figcaption>
+                <span class="cert-year">2026</span>
+                <h3>HAKI Program Komputer (AwakeLens)</h3>
+                <p> Meraih sertifikat Hak Cipta berjudul AwakeLens : Aplikasi Deteksi Kantuk
+Mahasiswa pada Pembelajaran Online Menggunakan Algoritma YOLOv8</p>
+              </figcaption>
+            </figure>
+
+            <figure class="card glow cert-card" style="--c1:#474af0">
+              <div class="cert-img">
+                <img src="images/certificate/Sertif Finalis FESMARO.jpg" alt="Sertifikat Finalis Nasional FESMARO 2025"
+                  draggable="false" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+                <span class="cert-ph" aria-hidden="true"><i class="fa-solid fa-award"></i><em>Foto
+                    sertifikat</em></span>
+              </div>
+              <figcaption>
+                <span class="cert-year">2025</span>
+                <h3>Finalis Nasional FESMARO</h3>
+                <p>Festival Kreativitas Mahasiswa Teknik Elektro dan Informatika, kategori Infografis Statistik dan Data
+                  Sains.</p>
+              </figcaption>
+            </figure>
+
+            <figure class="card glow cert-card" style="--c1:#0f766e">
+              <div class="cert-img">
+                <img src="images/certificate/Sertifikat PMM.jpg" alt="Sertifikat Pertukaran Mahasiswa Merdeka Batch 4"
+                  draggable="false" onerror="this.parentElement.classList.add('no-img'); this.remove();">
+                <span class="cert-ph" aria-hidden="true"><i class="fa-solid fa-award"></i><em>Foto
+                    sertifikat</em></span>
+              </div>
+              <figcaption>
+                <span class="cert-year">2024</span>
+                <h3>Pertukaran Mahasiswa Merdeka Batch 4</h3>
+                <p>Program pertukaran di Universitas Sriwijaya, Fakultas Ilmu Komputer, Sistem Informasi.</p>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="cert-controls">
+            <span class="cert-count" aria-live="polite">1 / 2</span>
+            <div class="cert-progress" aria-hidden="true"><span></span></div>
+            <button type="button" class="cert-btn prev" aria-label="Sertifikat sebelumnya"><i
+                class="fa-solid fa-chevron-left"></i></button>
+            <button type="button" class="cert-btn next" aria-label="Sertifikat berikutnya"><i
+                class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="certificate">
+      <div class="container">
+        <h2>Skills & Tools</h2>
+        <br>
         <dl class="skill-list">
           <div class="skill-row">
             <dt><i class="fa-solid fa-code"></i> Web Development</dt>
@@ -503,9 +576,7 @@
     <section class="section" id="contact">
       <div class="container">
         <div class="section-head">
-          <h2>Ayo berkolaborasi</h2>
-          <p class="lead">Punya proyek, ide, atau peluang magang dan kerja sama? Kirim pesan, saya senang berdiskusi.
-          </p>
+          <h2>My Contact</h2>
         </div>
 
         <div class="contact-grid">

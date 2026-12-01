@@ -7,7 +7,8 @@
   <title>Detail proyek | Dennis Ma'rifatul Kurnia</title>
   <meta name="description" content="Detail proyek dalam portofolio Dennis Ma'rifatul Kurnia.">
   <meta name="theme-color" content="#0d0f17">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23474af0'/%3E%3Ctext x='50' y='66' font-size='50' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'%3EDK%3C/text%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23474af0'/%3E%3Ctext x='50' y='66' font-size='50' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'%3EDK%3C/text%3E%3C/svg%3E">
 
   <!-- Tema mengikuti pilihan di halaman utama -->
   <script>
@@ -15,7 +16,7 @@
       var r = document.documentElement;
       r.classList.add('js');
       var t = null;
-      try { t = localStorage.getItem('theme'); } catch (e) {}
+      try {t = localStorage.getItem('theme');} catch (e) { }
       if (t !== 'light' && t !== 'dark') {
         t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       }
@@ -26,7 +27,10 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
-    .detail-page { --pd-radius: 24px; }
+    .detail-page {
+      --pd-radius: 24px;
+    }
+
     .pd-hero {
       padding: 9.5rem 0 4.8rem;
       background:
@@ -35,106 +39,334 @@
       color: var(--text);
       border-bottom: 1px solid var(--border);
     }
-    .pd-hero::before { opacity: .25; }
-    .pd-hero::after { display:none; }
-    .pd-crumbs { color: var(--muted); }
-    .pd-crumbs a:hover { color: var(--accent); }
+
+    .pd-hero::before {
+      opacity: .25;
+    }
+
+    .pd-hero::after {
+      display: none;
+    }
+
+    .pd-crumbs {
+      color: var(--muted);
+    }
+
+    .pd-crumbs a:hover {
+      color: var(--accent);
+    }
+
     .pd-role {
-      color: var(--accent); background: var(--accent-soft);
-      border: 1px solid var(--border); font-size: .72rem;
-      letter-spacing: .04em; text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: .72rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
     }
-    .pd-hero h1 { max-width: 22ch; font-family: var(--sans); font-size: clamp(2.2rem, 5vw, 4.25rem); letter-spacing: -.055em; }
-    .pd-sum { color: var(--muted); max-width: 62ch; font-size: 1.05rem; }
-    .pd-actions .btn-light { background: var(--text); color: var(--bg); }
-    .pd-actions .btn-outline-light { color: var(--text); border-color: var(--border-strong); }
-    .pd-actions .btn-outline-light:hover { background: var(--accent-soft); border-color: var(--accent); }
-    .pd-body { padding-top: 3.5rem; }
-    .pd-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 2.5rem; }
-    .pd-gallery { margin-bottom: 3rem; }
+
+    .pd-hero h1 {
+      max-width: 22ch;
+      font-family: var(--sans);
+      font-size: clamp(2.2rem, 5vw, 4.25rem);
+      letter-spacing: -.055em;
+    }
+
+    .pd-sum {
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 1.05rem;
+    }
+
+    .pd-actions .btn-light {
+      background: var(--text);
+      color: var(--bg);
+    }
+
+    .pd-actions .btn-outline-light {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .pd-actions .btn-outline-light:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .pd-body {
+      padding-top: 3.5rem;
+    }
+
+    .pd-grid {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      gap: 2.5rem;
+    }
+
+    .pd-gallery {
+      margin-bottom: 3rem;
+    }
+
     .pd-carousel {
-      position: relative; overflow: hidden; border: 1px solid var(--border);
-      border-radius: var(--pd-radius); background: var(--surface);
-      box-shadow: var(--shadow-lg); isolation: isolate;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--pd-radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      isolation: isolate;
     }
+
     .pd-carousel::before {
-      content:""; position:absolute; inset:0 0 auto; height:4px; z-index:3;
-      background:var(--c1);
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      z-index: 3;
+      background: var(--c1);
     }
+
     .pd-track {
-      display:flex; overflow-x:auto; overscroll-behavior-x:contain;
-      scroll-snap-type:x mandatory; scrollbar-width:none;
-      -webkit-overflow-scrolling:touch; cursor:grab; touch-action:pan-y pinch-zoom;
+      display: flex;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      cursor: grab;
+      touch-action: pan-y pinch-zoom;
     }
-    .pd-track::-webkit-scrollbar { display:none; }
-    .pd-track.drag { cursor:grabbing; scroll-snap-type:none; }
+
+    .pd-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pd-track.drag {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+
     .pd-slide {
-      flex:0 0 100%; min-width:0; aspect-ratio:16/9; display:grid;
-      place-items:center; overflow:hidden; scroll-snap-align:start;
+      flex: 0 0 100%;
+      min-width: 0;
+      aspect-ratio: 16/9;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      scroll-snap-align: start;
       background:
         radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--c1) 12%, transparent), transparent 58%),
         var(--surface-2);
     }
+
     .pd-slide img {
-      width:100%; height:100%; object-fit:cover; user-select:none;
-      pointer-events:none; transition:transform .7s cubic-bezier(.2,.8,.2,1);
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      user-select: none;
+      pointer-events: none;
+      transition: transform .7s cubic-bezier(.2, .8, .2, 1);
     }
-    .pd-carousel.fit-contain .pd-slide img { object-fit:contain; padding:clamp(12px,2.5vw,30px); }
+
+    .pd-carousel.fit-contain .pd-slide img {
+      object-fit: contain;
+      padding: clamp(12px, 2.5vw, 30px);
+    }
+
     .pd-arrow {
-      position:absolute; z-index:4; top:50%; transform:translateY(-50%);
-      width:46px; height:46px; display:grid; place-items:center;
-      border-radius:50%; color:var(--text); background:var(--surface);
-      border:1px solid var(--border); box-shadow:var(--shadow);
-      transition:background .2s, color .2s, opacity .2s, transform .2s;
+      position: absolute;
+      z-index: 4;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      transition: background .2s, color .2s, opacity .2s, transform .2s;
     }
-    .pd-arrow:hover:not(:disabled) { background:var(--accent); color:#fff; transform:translateY(-50%) scale(1.06); }
-    .pd-arrow:disabled { opacity:.35; cursor:not-allowed; }
-    .pd-arrow.prev { left:18px; } .pd-arrow.next { right:18px; }
+
+    .pd-arrow:hover:not(:disabled) {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .pd-arrow:disabled {
+      opacity: .35;
+      cursor: not-allowed;
+    }
+
+    .pd-arrow.prev {
+      left: 18px;
+    }
+
+    .pd-arrow.next {
+      right: 18px;
+    }
+
     .pd-carousel-meta {
-      display:flex; justify-content:space-between; align-items:center; gap:1rem;
-      padding:14px 18px; border-top:1px solid var(--border);
-      background:var(--surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 14px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
     }
-    .pd-count { font:600 .75rem var(--mono); color:var(--muted); white-space:nowrap; }
-    .pd-hint { font-size:.75rem; color:var(--muted); }
-    .pd-thumbs { display:flex; gap:12px; overflow-x:auto; padding:14px 2px 4px; scrollbar-width:thin; }
+
+    .pd-count {
+      font: 600 .75rem var(--mono);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .pd-hint {
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .pd-thumbs {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 14px 2px 4px;
+      scrollbar-width: thin;
+    }
+
     .pd-thumb {
-      flex:0 0 clamp(76px, 15%, 118px); aspect-ratio:16/10; overflow:hidden;
-      border:2px solid transparent; border-radius:12px; padding:0;
-      background:var(--surface-2); opacity:.62; transition:opacity .2s,border-color .2s,transform .2s;
+      flex: 0 0 clamp(76px, 15%, 118px);
+      aspect-ratio: 16/10;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      padding: 0;
+      background: var(--surface-2);
+      opacity: .62;
+      transition: opacity .2s, border-color .2s, transform .2s;
     }
-    .pd-thumb:hover { opacity:1; transform:translateY(-2px); }
-    .pd-thumb.active { opacity:1; border-color:var(--c1); box-shadow:0 0 0 3px color-mix(in srgb,var(--c1) 18%,transparent); }
-    .pd-thumb img { width:100%; height:100%; object-fit:cover; }
+
+    .pd-thumb:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .pd-thumb.active {
+      opacity: 1;
+      border-color: var(--c1);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--c1) 18%, transparent);
+    }
+
+    .pd-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .pd-ph {
-      min-height:320px; display:grid; place-content:center; justify-items:center; gap:12px;
-      color:var(--muted); background:var(--surface); border:1px dashed var(--border-strong);
-      border-radius:var(--pd-radius);
+      min-height: 320px;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 12px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--pd-radius);
     }
-    .pd-ph i { font-size:2.4rem; color:var(--accent); }
-    .pd-h2 { font-family:var(--sans); font-size:1.45rem; letter-spacing:-.035em; }
-    .pd-info { border:1px solid var(--border); border-top:3px solid var(--c1); border-radius:20px; }
-    .pd-points li { border-radius:16px; }
-    .pd-more { background:var(--surface); }
-    @media (max-width:960px) { .pd-grid { grid-template-columns:1fr; } .pd-aside { order:0; } }
+
+    .pd-ph i {
+      font-size: 2.4rem;
+      color: var(--accent);
+    }
+
+    .pd-h2 {
+      font-family: var(--sans);
+      font-size: 1.45rem;
+      letter-spacing: -.035em;
+    }
+
+    .pd-info {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--c1);
+      border-radius: 20px;
+    }
+
+    .pd-points li {
+      border-radius: 16px;
+    }
+
+    .pd-more {
+      background: var(--surface);
+    }
+
+    @media (max-width:960px) {
+      .pd-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pd-aside {
+        order: 0;
+      }
+    }
+
     @media (max-width:640px) {
-      .pd-hero { padding:7.2rem 0 3rem; }
-      .pd-body { padding:2.5rem 0 3rem; }
-      .pd-slide { aspect-ratio:4/3; }
-      .pd-arrow { width:38px; height:38px; }
-      .pd-arrow.prev { left:10px; } .pd-arrow.next { right:10px; }
-      .pd-carousel-meta { padding:11px 13px; }
-      .pd-hint { display:none; }
-      .pd-thumb { flex-basis:82px; }
+      .pd-hero {
+        padding: 7.2rem 0 3rem;
+      }
+
+      .pd-body {
+        padding: 2.5rem 0 3rem;
+      }
+
+      .pd-slide {
+        aspect-ratio: 4/3;
+      }
+
+      .pd-arrow {
+        width: 38px;
+        height: 38px;
+      }
+
+      .pd-arrow.prev {
+        left: 10px;
+      }
+
+      .pd-arrow.next {
+        right: 10px;
+      }
+
+      .pd-carousel-meta {
+        padding: 11px 13px;
+      }
+
+      .pd-hint {
+        display: none;
+      }
+
+      .pd-thumb {
+        flex-basis: 82px;
+      }
     }
+
     @media (prefers-reduced-motion:reduce) {
-      .pd-slide img,.pd-thumb,.pd-arrow { transition:none !important; }
+
+      .pd-slide img,
+      .pd-thumb,
+      .pd-arrow {
+        transition: none !important;
+      }
     }
   </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
     integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
@@ -151,15 +383,16 @@
   <header class="site-header">
     <nav class="dock" aria-label="Navigasi utama">
       <div class="dock-nav">
-      <span class="dock-indicator" aria-hidden="true"></span>
-      <ul class="dock-list">
-        <li><a href="index.html#home"><i class="fa-solid fa-house"></i><span>Beranda</span></a></li>
-        <li><a href="index.html#about"><i class="fa-solid fa-user"></i><span>Tentang</span></a></li>
-        <li><a href="index.html#projects" class="active" aria-current="page"><i class="fa-solid fa-folder-open"></i><span>Proyek</span></a></li>
-        <li><a href="index.html#skills"><i class="fa-solid fa-layer-group"></i><span>Keahlian</span></a></li>
-        <li><a href="index.html#journey"><i class="fa-solid fa-route"></i><span>Perjalanan</span></a></li>
-        <li><a href="index.html#contact"><i class="fa-solid fa-envelope"></i><span>Kontak</span></a></li>
-      </ul>
+        <span class="dock-indicator" aria-hidden="true"></span>
+        <ul class="dock-list">
+          <li><a href="index.html#home"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+          <li><a href="index.html#about"><i class="fa-solid fa-user"></i><span>About Me</span></a></li>
+          <li><a href="index.html#journey"><i class="fa-solid fa-route"></i><span>Experience</span></a></li>
+          <li><a href="index.html#projects" class="active" aria-current="page"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+          <li><a href="index.html#certificate"><i class="fa-solid fa-award""></i><span>Certificate</span></a></li>
+          <li><a href=" index.html#contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+
+        </ul>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema">
         <i class="fa-solid fa-moon"></i>
@@ -169,14 +402,19 @@
   </header>
 
   <main id="detail">
-    <noscript><p class="pd-missing container">Halaman ini membutuhkan JavaScript. <a href="index.html#projects">Kembali ke daftar proyek</a>.</p></noscript>
+    <noscript>
+      <p class="pd-missing container">Halaman ini membutuhkan JavaScript. <a href="index.html#projects">Kembali ke
+          daftar proyek</a>.</p>
+    </noscript>
   </main>
 
   <footer class="footer">
     <div class="container footer-inner">
-            <div class="footer-social">
-        <a href="https://github.com/dnniskrn12" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="https://wa.me/6285748164951" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      <div class="footer-social">
+        <a href="https://github.com/dnniskrn12" target="_blank" rel="noopener" aria-label="GitHub"><i
+            class="fa-brands fa-github"></i></a>
+        <a href="https://wa.me/6285748164951" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+            class="fa-brands fa-whatsapp"></i></a>
         <a href="mailto:denniskurnia33@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
       <p class="footer-copy">&copy; <span id="year">2026</span> Dennis Ma'rifatul Kurnia | Portofolio</p>

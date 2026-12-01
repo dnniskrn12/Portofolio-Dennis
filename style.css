@@ -665,6 +665,33 @@ html.cur-down .cursor-dot span { transform: scale(1.6); }
 
 .pd-anim { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--d, 0ms); }
 
+/* Memperbaiki gambar slider agar bagian bawah tidak terpotong */
+.pd-carousel {
+    height: auto !important;
+    overflow: hidden;
+}
+
+.pd-track {
+    height: auto !important;
+    align-items: stretch;
+}
+
+.pd-slide {
+    height: 550px; /* Sesuaikan tinggi slider */
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.pd-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center;
+}
+
 /* Hero berwarna sesuai proyek */
 .pd-hero {
   position: relative; overflow: hidden; isolation: isolate; color: #fff;

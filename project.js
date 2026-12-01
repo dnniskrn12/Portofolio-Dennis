@@ -19,13 +19,16 @@
     {
       slug: 'deteksi-kantuk',
       demo: '',
-      repo: REPO,
+      repo: 'https://awake-lens.vercel.app/dashboard',
       images: [
-        'images/projects/deteksi-kantuk-1.jpg',
-        'images/projects/deteksi-kantuk-2.jpg',
-        'images/projects/deteksi-kantuk-3.jpg'
+        'images/projects/awakelens-1.png',
+        'images/projects/awakelens-2.png',
+        'images/projects/awakelens-3.png',
+        'images/projects/awakelens-4.png',
+        'images/projects/awakelens-5.png',
+        'images/projects/awakelens-6.png'
       ],
-      fit: 'cover',
+      fit: 'contain',
       title: 'Sistem Deteksi Kantuk Real-Time',
       role: 'AI & Computer Vision Developer',
       period: 'Januari 2026 - Sekarang',
@@ -39,7 +42,7 @@
         'Merancang dan melatih model deteksi objek untuk mengklasifikasikan status visual mahasiswa dari tingkat keterbukaan mata dan aktivitas menguap.',
         'Mengintegrasikan model Deep Learning ke fase deployment dan menghubungkannya dengan antarmuka web untuk menyajikan data analitik yang responsif.'
       ],
-      stack: ['Python', 'YOLOv8', 'Deep Learning']
+      stack: ['Python', 'YOLOv8', 'Computer Vision', 'HTML', 'CSS', 'JavaScript']
     },
 
     {
@@ -49,10 +52,14 @@
       images: [
         'images/projects/sekawan-1.png',
         'images/projects/sekawan-2.png',
-        'images/projects/sekawan-3.jpg'
+        'images/projects/sekawan-3.png',
+        'images/projects/sekawan-4.png',
+        'images/projects/sekawan-5.png',
+        'images/projects/sekawan-6.png',
+        'images/projects/sekawan-7.png'
       ],
-      fit: 'cover',
-      title: 'SEKAWAN, Sistem Kepegawaian Non-ASN',
+      fit: 'contain',
+      title: 'SEKAWAN (Sistem Kepegawaian Non-ASN)',
       role: 'Full-stack Developer',
       period: 'Agustus 2025 - September 2025',
       team: '3 orang',
@@ -65,7 +72,7 @@
         'Mengimplementasikan fitur CRUD lengkap, autentikasi multi-role (Admin, Super Admin, Pimpinan), dan dashboard interaktif dengan Blade & Tailwind CSS.',
         'Bertanggung jawab atas desain database, logika back-end, dan integrasi ke tampilan front-end.'
       ],
-      stack: ['Laravel', 'Tailwind CSS', 'MySQL']
+      stack: ['Laravel', 'Tailwind CSS', 'MySQL', 'Blade']
     },
 
     {
@@ -73,12 +80,17 @@
       demo: '',
       repo: REPO,
       images: [
-        'images/projects/padangscan-1.jpg',
-        'images/projects/padangscan-2.jpg',
-        'images/projects/padangscan-3.jpg'
+        'images/projects/padangscan-1.png',
+        'images/projects/padangscan-2.png',
+        'images/projects/padangscan-3.png',
+        'images/projects/padangscan-4.png',
+        'images/projects/padangscan-5.png',
+        'images/projects/padangscan-6.png',
+        'images/projects/padangscan-7.png',
+        'images/projects/padangscan-8.png'
       ],
       fit: 'cover',
-      title: 'PadangScan, Absensi dan Penggajian QR Code',
+      title: 'PadangScan (Absensi dan Penggajian QR Code)',
       role: 'Project Manager, Front-End Developer & UI/UX Designer',
       period: 'September 2024 - Desember 2024',
       team: '4 orang',
@@ -92,20 +104,20 @@
         'Merancang struktur data untuk perhitungan gaji dan laporan kehadiran karyawan.',
         'Membuat halaman web responsif dengan HTML, CSS, dan JavaScript, serta membantu pemrograman logika front-end.'
       ],
-      stack: ['HTML', 'CSS', 'JavaScript', 'Figma']
+      stack: ['PHP', 'HTML', 'CSS', 'JavaScript', 'Figma']
     },
 
     {
       slug: 'weather',
-      demo: '',
-      repo: REPO,
+      demo: 'https://www.figma.com/proto/0j0CBkxgGdebKxeZlj0y3T/Weather-App?node-id=1022-719&p=f&t=4di7YVsV6qLc5Oaz-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1',
+      
       images: [
         'images/projects/weather-1.jpg',
         'images/projects/weather-2.jpg',
         'images/projects/weather-3.jpg'
       ],
       fit: 'contain',
-      title: 'Weather, Aplikasi Perkiraan Cuaca',
+      title: 'Weather (Aplikasi Perkiraan Cuaca)',
       role: 'UX Designer',
       period: 'Maret 2025 - Juni 2025',
       status: 'Tahap pengujian pengguna',
@@ -153,9 +165,10 @@
       demo: '',
       repo: REPO,
       images: [
-        'images/projects/to-do-list-1.jpg',
-        'images/projects/to-do-list-2.jpg',
-        'images/projects/to-do-list-3.jpg'
+        'images/projects/todolist-1.png',
+        'images/projects/todolist-2.png',
+        'images/projects/todolist-3.png',
+        'images/projects/todolist-4.png'
       ],
       fit: 'contain',
       title: 'To Do List, Aplikasi Manajemen Tugas',
@@ -265,7 +278,7 @@
       ['Periode', p.period],
       p.team ? ['Tim', p.team] : null,
       p.status ? ['Status', p.status] : null,
-      ['Kategori', p.cats.join(', ')]
+      // ['Kategori', p.cats.join(', ')]
     ].filter(Boolean);
 
     const demoBtn = p.demo

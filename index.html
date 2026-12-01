@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dennis Ma'rifatul Kurnia | Full-stack Developer & UI/UX Designer</title>
+  <meta name="description"
+    content="Portofolio Dennis Ma'rifatul Kurnia, mahasiswa S1 Sistem Informasi dengan minat pada Web Development (Full-stack), UI/UX Design, dan Computer Vision.">
+  <meta name="theme-color" content="#0d0f17">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23474af0'/%3E%3Ctext x='50' y='66' font-size='50' font-family='monospace' font-weight='700' text-anchor='middle' fill='white'%3EDK%3C/text%3E%3C/svg%3E">
+
+  <!-- Set tema & status loader sebelum halaman digambar, supaya tidak berkedip -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      r.classList.add('js');
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) { }
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      r.setAttribute('data-theme', t);
+      try { if (sessionStorage.getItem('seen')) r.classList.add('skip-loader'); } catch (e) { }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body>
+  <!-- Loading screen (animasi murni CSS, hanya tampil sekali per sesi) -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <p class="loader-line"><span class="prompt">$</span> <span class="typing">dennis.portfolio --start</span></p>
+      <div class="loader-bar"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+  <div class="bg-fx" aria-hidden="true">
+    <span class="grid"></span>
+    <span class="spotlight"></span>
+  </div>
+
+  <!-- Navigasi: pill di atas (desktop), dock di bawah (mobile) -->
+  <header class="site-header">
+    <nav class="dock" aria-label="Navigasi utama">
+      <!-- <a class="dock-logo" href="#home" aria-label="Kembali ke awal">dk<span>_</span></a> -->
+      <div class="dock-nav">
+        <span class="dock-indicator" aria-hidden="true"></span>
+        <ul class="dock-list">
+          <li><a href="#home" class="active"><i class="fa-solid fa-house"></i><span>Home</span></a></li>
+          <li><a href="#about"><i class="fa-solid fa-user"></i><span>About Me</span></a></li>
+          <li><a href="#journey"><i class="fa-solid fa-route"></i><span>Experience</span></a></li>
+          <li><a href="#projects"><i class="fa-solid fa-folder-open"></i><span>Project</span></a></li>
+          <li><a href="#skills"><i class="fa-solid fa-layer-group"></i><span>Skills</span></a></li>
+          <li><a href="#contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a></li>
+        </ul>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema">
+        <i class="fa-solid fa-moon"></i>
+        <i class="fa-solid fa-sun"></i>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status hero-anim" style="--d:0ms"><span class="pulse"></span>Terbuka untuk peluang kerja, proyek,
+            dan kolaborasi
+            baru</p>
+
+          <h1 class="hero-anim" style="--d:120ms">Dennis<br>Ma'rifatul<br>Kurnia</h1>
+
+          <p class="role hero-anim" style="--d:240ms"><span class="role-prompt">&gt;</span> <span id="typed"
+              class="typed">Full-stack Web Developer</span></p>
+
+          <p class="hero-intro hero-anim" style="--d:340ms">
+            Lulusan Sistem Informasi yang berfokus pada pengembangan aplikasi web, perancangan UI/UX, dan penerapan
+            Computer Vision untuk membangun solusi digital yang fungsional dan bermanfaat.
+          </p>
+
+          <ul class="hero-meta hero-anim" style="--d:420ms">
+            <li><i class="fa-solid fa-location-dot"></i> Kabupaten Kediri, Jawa Timur</li>
+            <li><i class="fa-solid fa-graduation-cap"></i> S1 Sistem Informasi, Universitas Nusantara PGRI Kediri</li>
+          </ul>
+
+          <div class="hero-actions hero-anim" style="--d:500ms">
+            <a href="#contact" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i> Hubungi saya</a>
+            <a href="CV_Dennis_Ma_rifatul_Kurnia_-_Juli_2026.pdf" class="btn btn-ghost magnetic" download><i
+                class="fa-solid fa-download"></i> Unduh CV</a>
+          </div>
+
+          <div class="socials hero-anim" style="--d:580ms">
+            <a href="https://github.com/dnniskrn12" target="_blank" rel="noopener" aria-label="GitHub" class="social"><i
+                class="fa-brands fa-github"></i></a>
+            <a href="https://wa.me/6285748164951" target="_blank" rel="noopener" aria-label="WhatsApp" class="social"><i
+                class="fa-brands fa-whatsapp"></i></a>
+            <a href="mailto:denniskurnia33@gmail.com" aria-label="Email" class="social"><i
+                class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Foto dibingkai seperti objek yang sedang dipilih di Figma -->
+        <figure class="hero-visual hero-anim" style="--d:300ms">
+          <div class="selection">
+            <span class="handle tl"></span><span class="handle tr"></span>
+            <span class="handle bl"></span><span class="handle br"></span>
+            <div class="photo" data-cursor="Halo!">
+              <img src="images/img2.jpg" alt="Foto Dennis Ma'rifatul Kurnia"
+                onerror="this.parentElement.classList.add('no-photo'); this.remove();">
+              <span class="photo-fallback" aria-hidden="true">DK</span>
+            </div>
+            <figcaption class="sel-cursor" aria-hidden="true">
+              <i class="fa-solid fa-arrow-pointer"></i>
+              <span>Dennis Kurnia</span>
+            </figcaption>
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Tech strip -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <ul class="marquee-group">
+          <li>PHP</li>
+          <li>Laravel</li>
+          <li>JavaScript</li>
+          <li>Tailwind CSS</li>
+          <li>MySQL</li>
+          <li>Python</li>
+          <li>YOLOv8</li>
+          <li>Flutter</li>
+          <li>Figma</li>
+          <li>Bootstrap</li>
+          <li>Data Mining</li>
+          <li>GitHub</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ================= TENTANG ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <h2>About Me</h2>
+          <!-- <p class="lead">Menggabungkan logika sistem dan rasa desain, dari database sampai tampilan yang dilihat
+            pengguna.</p> -->
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Halo! </p>
+            <p> Saya Dennis Ma'rifatul Kurnia, lulusan S1 Sistem Informasi Universitas Nusantara PGRI Kediri dengan IPK
+              3,91/4,00. Saya memiliki ketertarikan pada Web Development, UI/UX Design, Data Analysis, dan Computer
+              Vision.</p>
+            <p>
+
+
+              Saya memiliki pengalaman mengembangkan sistem informasi berbasis web menggunakan Laravel, PHP, dan
+              Tailwind CSS melalui proyek di instansi pemerintahan. Selain itu, saya mengembangkan sistem deteksi kantuk
+              menggunakan YOLOv8 dan Python, serta memiliki pengalaman dalam pengolahan dan visualisasi data. </p>
+            <p>
+              Saya senang mempelajari teknologi baru, menganalisis permasalahan, dan mengembangkan aplikasi yang dapat
+              memberikan manfaat bagi penggunanya. Saya terbuka terhadap peluang kerja, proyek, maupun kolaborasi di
+              bidang teknologi informasi. </p>
+
+            <!-- <dl class="facts">
+              <div>
+                <dt>IPK sementara</dt>
+                <dd><span data-count="3.89" data-decimals="2">3.89</span></dd>
+              </div>
+              <div>
+                <dt>Proyek</dt>
+                <dd><span data-count="6">6</span></dd>
+              </div>
+              <div>
+                <dt>Organisasi</dt>
+                <dd><span data-count="3">3</span></dd>
+              </div>
+              <div>
+                <dt>Finalis nasional</dt>
+                <dd><span data-count="1">1</span></dd>
+              </div>
+            </dl> -->
+          </div>
+
+          <div class="terminal" data-cursor="dennis.js">
+            <div class="term-bar"><span></span><span></span><span></span><em>dennis.js</em></div>
+            <pre class="term-body"><code><span class="c">// profil singkat</span>
+<span class="k">const</span> <span class="v">dennis</span> = {
+  <span class="p">nama</span>: <span class="s">"Dennis Ma'rifatul Kurnia"</span>,
+  <span class="p">role</span>: <span class="s">"Web Developer &amp; UI/UX Designer"</span>,
+  <span class="p">kampus</span>: <span class="s">"Universitas Nusantara PGRI Kediri"</span>,
+  <span class="p">pendidikan</span>: <span class="s">"Sistem Informasi"</span>,
+  <span class="p">ipk</span>: <span class="n">3.91</span>,
+  <span class="p">skills</span>: [<span class="s">"Laravel"</span>, <span class="s">"PHP"</span>,
+          <span class="s">"Python"</span>, <span class="s">"Flutter"</span>],
+  <span class="p">minat</span>: [<span class="s">"Web Development"</span>, <span class="s">"UI/UX Designer"</span>,
+          <span class="s">"Computer Vision"</span>],
+  <span class="p">lokasi</span>: <span class="s">"Kabupaten Kediri"</span>,
+  <span class="p">terbukaUntukKolaborasi</span>: <span class="n">true</span>,
+};<span class="term-caret"></span></code></pre>
+          </div>
+        </div>
+
+        <div class="focus">
+          <div>
+            <i class="fa-solid fa-code"></i>
+            <h3>Web Development</h3>
+            <p>Mengembangkan aplikasi web menggunakan Laravel, PHP, MySQL, dan Tailwind CSS.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-pen-ruler"></i>
+            <h3>UI/UX Design</h3>
+            <p>Merancang wireframe, user flow, dan prototipe aplikasi menggunakan Figma.</p>
+          </div>
+          <div>
+            <i class="fa-solid fa-eye"></i>
+            <h3>Computer Vision & Data Analysis</h3>
+            <p>Mengembangkan sistem deteksi real-time menggunakan YOLOv8 dan Python, serta melakukan visualisasi data.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PERJALANAN ================= -->
+    <section class="section" id="journey">
+      <div class="container">
+        <div class="section-head">
+          <h2>Perjalanan</h2>
+          <p class="lead">Pendidikan, organisasi, dan pencapaian yang membentuk cara saya bekerja.</p>
+        </div>
+
+        <div class="journey-grid">
+          <div>
+            <h3 class="col-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</h3>
+            <ol class="timeline">
+              <li class="tl-item">
+                <span class="tl-dot"></span>
+                <time>Agustus 2022 - Sekarang</time>
+                <h4>S1 Sistem Informasi</h4>
+                <p class="tl-org">Universitas Nusantara PGRI Kediri, Fakultas Teknik dan Ilmu Komputer</p>
+                <p>IPK sementara 3.89/4.00 (Semester 7).</p>
+                <div class="tags">
+                  <span class="chip">Perancangan UI/UX</span><span class="chip">Data Warehouse</span><span
+                    class="chip">Data Mining</span>
+                  <span class="chip">Pemrograman Web</span><span class="chip">Pemrograman Mobile</span><span
+                    class="chip">Analisis Proses Bisnis</span>
+                  <span class="chip">Sistem Informasi Manajemen</span><span class="chip">Manajemen Proyek SI</span><span
+                    class="chip">Pengembangan Sistem Informasi</span>
+                </div>
+              </li>
+              <li class="tl-item">
+                <span class="tl-dot"></span>
+                <time>Januari 2024 - Juni 2024</time>
+                <h4>Pertukaran Mahasiswa Merdeka (PMM) Batch 4</h4>
+                <p class="tl-org">Universitas Sriwijaya, Fakultas Ilmu Komputer, Sistem Informasi</p>
+                <p>IPS 4.00/4.00 (Semester 4). Fokus pada pengembangan kompetensi di bidang Sistem Informasi.</p>
+              </li>
+            </ol>
+          </div>
+
+          <div>
+            <h3 class="col-title"><i class="fa-solid fa-users"></i> Organisasi &amp; kepanitiaan</h3>
+            <ol class="timeline">
+              <li class="tl-item">
+                <span class="tl-dot"></span>
+                <time>Mei 2024</time>
+                <h4>Anggota Divisi Acara, Kontribusi Sosial Pertukaran Mahasiswa</h4>
+                <p class="tl-org">Universitas Sriwijaya</p>
+                <p>Merencanakan dan mengelola rangkaian acara, termasuk seminar dengan 150+ peserta, serta berkoordinasi
+                  dengan tim logistik dan pihak eksternal.</p>
+              </li>
+              <li class="tl-item">
+                <span class="tl-dot"></span>
+                <time>Januari 2023</time>
+                <h4>Ketua Divisi Publikasi, Dekorasi, dan Dokumentasi, Expo Campus</h4>
+                <p class="tl-org">Forum Ikatan Alumni (FIA) MAN 4 Kediri</p>
+                <p>Memimpin tim 3 orang untuk publikasi, dekorasi venue, dan dokumentasi acara dengan 350+ pengunjung.
+                  Konten visual dibuat dengan Canva.</p>
+              </li>
+              <li class="tl-item">
+                <span class="tl-dot"></span>
+                <time>September 2020 - Agustus 2021</time>
+                <h4>Ketua Ekstrakurikuler Pramuka (Pradana Putri)</h4>
+                <p class="tl-org">MAN 4 Kediri</p>
+                <p>Memimpin kegiatan Pramuka dengan 350+ siswa, mengelola program tahunan (perkemahan, pelantikan,
+                  lomba), dan melatih 40 anggota inti untuk lomba.</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+
+        <h3 class="col-title awards-title"><i class="fa-solid fa-trophy"></i> Prestasi</h3>
+        <ul class="awards">
+          <li>
+            <time>2025</time>
+            <p><strong>Finalis Nasional</strong> Lomba Festival Kreativitas Mahasiswa Teknik Elektro dan Informatika
+              (FESMARO), kategori Infografis Statistik dan Data Sains.</p>
+          </li>
+          <li>
+            <time>2024</time>
+            <p><strong>Peserta Pertukaran Mahasiswa Merdeka (PMM) Batch 4</strong> di Universitas Sriwijaya, Sumatera
+              Selatan.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROYEK ================= -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <h2>Proyek</h2>
+          <p class="lead">Enam proyek dari kuliah, instansi, dan tim. Klik kartu untuk melihat foto tampilan, peran, dan
+            detailnya.</p>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter proyek">
+          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="web">Web</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; CV</button>
+          <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+          <button type="button" class="filter-btn" data-filter="uiux">UI/UX</button>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+
+          <a class="card glow project-card" href="project.html?p=deteksi-kantuk" data-cat="ai web" style="--c1:#474af0"
+            data-cursor="Buka detail" aria-label="Buka detail: Sistem Deteksi Kantuk Real-Time">
+            <div class="project-thumb"><i class="fa-solid fa-eye"></i><span class="thumb-date">2026</span></div>
+            <div class="project-body">
+              <p class="project-role">AI &amp; Computer Vision Developer</p>
+              <h3>Sistem Deteksi Kantuk Real-Time</h3>
+              <p class="project-sum">Memantau tingkat kesadaran mahasiswa di kelas secara real-time dengan YOLOv8,
+                ditampilkan lewat antarmuka web.</p>
+              <div class="tags"><span class="chip">Python</span><span class="chip">YOLOv8</span><span class="chip">Deep
+                  Learning</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card glow project-card" href="project.html?p=sekawan" data-cat="web" style="--c1:#0f766e"
+            data-cursor="Buka detail" aria-label="Buka detail: SEKAWAN, Diskominfo Kota Kediri">
+            <div class="project-thumb"><i class="fa-solid fa-building-columns"></i><span class="thumb-date">2025</span>
+            </div>
+            <div class="project-body">
+              <p class="project-role">Full-stack Developer</p>
+              <h3>SEKAWAN, Sistem Kepegawaian Non-ASN</h3>
+              <p class="project-sum">Sistem informasi Diskominfo Kota Kediri untuk data pegawai, magang, SK kerja, dan
+                sertifikat magang.</p>
+              <div class="tags"><span class="chip">Laravel</span><span class="chip">Tailwind CSS</span><span
+                  class="chip">MySQL</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card glow project-card" href="project.html?p=padangscan" data-cat="web uiux" style="--c1:#be123c"
+            data-cursor="Buka detail" aria-label="Buka detail: PadangScan">
+            <div class="project-thumb"><i class="fa-solid fa-qrcode"></i><span class="thumb-date">2024</span></div>
+            <div class="project-body">
+              <p class="project-role">Project Manager, Front-End Developer &amp; UI/UX Designer</p>
+              <h3>PadangScan, Absensi dan Penggajian QR Code</h3>
+              <p class="project-sum">Sistem absensi dan penggajian karyawan berbasis QR Code untuk UMKM rumah makan
+                Padang.</p>
+              <div class="tags"><span class="chip">HTML</span><span class="chip">CSS</span><span
+                  class="chip">JavaScript</span><span class="chip">Figma</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card glow project-card" href="project.html?p=weather" data-cat="mobile uiux" style="--c1:#0284c7"
+            data-cursor="Buka detail" aria-label="Buka detail: Weather, aplikasi perkiraan cuaca">
+            <div class="project-thumb"><i class="fa-solid fa-cloud-sun"></i><span class="thumb-date">2025</span></div>
+            <div class="project-body">
+              <p class="project-role">UX Designer</p>
+              <h3>Weather, Aplikasi Perkiraan Cuaca</h3>
+              <p class="project-sum">Prototipe aplikasi cuaca mobile di Figma dengan visualisasi data real-time dan
+                desain minimalis.</p>
+              <div class="tags"><span class="chip">Figma</span><span class="chip">Wireframe</span><span
+                  class="chip">Usability Testing</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card glow project-card" href="project.html?p=my-notes" data-cat="mobile uiux" style="--c1:#b45309"
+            data-cursor="Buka detail" aria-label="Buka detail: My Notes, aplikasi catatan harian">
+            <div class="project-thumb"><i class="fa-solid fa-note-sticky"></i><span class="thumb-date">2025</span></div>
+            <div class="project-body">
+              <p class="project-role">UX Designer &amp; Flutter Developer</p>
+              <h3>My Notes, Aplikasi Catatan Harian</h3>
+              <p class="project-sum">Aplikasi catatan harian berbasis Flutter dengan tema gelap dan terang.</p>
+              <div class="tags"><span class="chip">Flutter</span><span class="chip">Dart</span><span
+                  class="chip">Figma</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+
+          <a class="card glow project-card" href="project.html?p=to-do-list" data-cat="mobile uiux" style="--c1:#7c3aed"
+            data-cursor="Buka detail" aria-label="Buka detail: To Do List, aplikasi manajemen tugas">
+            <div class="project-thumb"><i class="fa-solid fa-list-check"></i><span class="thumb-date">2025</span></div>
+            <div class="project-body">
+              <p class="project-role">UX Designer</p>
+              <h3>To Do List, Aplikasi Manajemen Tugas</h3>
+              <p class="project-sum">Aplikasi manajemen tugas berbasis Flutter dengan fitur prioritas dan pengingat.</p>
+              <div class="tags"><span class="chip">Flutter</span><span class="chip">Figma</span><span
+                  class="chip">Prototyping</span></div>
+              <span class="project-more">Buka detail <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </a>
+        </div>
+
+        <div class="projects-cta">
+          <a href="https://github.com/dnniskrn12" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><i
+              class="fa-brands fa-github"></i> Lihat repositori di GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= KEAHLIAN ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head">
+          <h2>Keahlian</h2>
+          <p class="lead">Teknologi dan alat yang saya pakai dalam proyek-proyek di atas.</p>
+        </div>
+
+        <dl class="skill-list">
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-code"></i> Web Development</dt>
+            <dd class="tags"><span class="chip">PHP</span><span class="chip">Laravel</span><span
+                class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span><span
+                class="chip">Tailwind CSS</span><span class="chip">Bootstrap</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-database"></i> Database &amp; Data</dt>
+            <dd class="tags"><span class="chip">SQL (MySQL)</span><span class="chip">Data Mining</span><span
+                class="chip">Data Warehouse</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-brain"></i> AI &amp; Computer Vision</dt>
+            <dd class="tags"><span class="chip">Python</span><span class="chip">YOLOv8</span><span class="chip">Deep
+                Learning</span><span class="chip">Model Deployment</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-mobile-screen-button"></i> Mobile</dt>
+            <dd class="tags"><span class="chip">Flutter</span><span class="chip">Dart</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-pen-ruler"></i> Desain &amp; Manajemen</dt>
+            <dd class="tags"><span class="chip">UI/UX Design</span><span class="chip">Wireframing</span><span
+                class="chip">Prototyping</span><span class="chip">Usability Testing</span><span class="chip">Project
+                Management</span><span class="chip">Schedule Management</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-screwdriver-wrench"></i> Software</dt>
+            <dd class="tags"><span class="chip">Visual Studio Code</span><span class="chip">Google Colab</span><span
+                class="chip">GitHub</span><span class="chip">Figma</span><span class="chip">Canva</span><span
+                class="chip">CapCut</span><span class="chip">OBS Studio</span><span class="chip">Word</span><span
+                class="chip">PowerPoint</span><span class="chip">Excel</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-people-group"></i> Soft skill</dt>
+            <dd class="tags"><span class="chip">Komunikasi</span><span class="chip">Kepemimpinan</span><span
+                class="chip">Manajemen waktu</span><span class="chip">Adaptif</span><span
+                class="chip">Disiplin</span><span class="chip">Komitmen</span></dd>
+          </div>
+          <div class="skill-row">
+            <dt><i class="fa-solid fa-language"></i> Bahasa</dt>
+            <dd class="langs">
+              <div class="lang"><span>Indonesia <em>Native</em></span>
+                <div class="meter" style="--w:100%"><span></span></div>
+              </div>
+              <div class="lang"><span>English <em>Elementary</em></span>
+                <div class="meter" style="--w:30%"><span></span></div>
+              </div>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+
+    <!-- ================= KONTAK ================= -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ayo berkolaborasi</h2>
+          <p class="lead">Punya proyek, ide, atau peluang magang dan kerja sama? Kirim pesan, saya senang berdiskusi.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <ul class="contact-list">
+              <li>
+                <i class="fa-solid fa-envelope"></i>
+                <div><span class="lbl">Email</span><a
+                    href="mailto:denniskurnia33@gmail.com">denniskurnia33@gmail.com</a></div>
+                <button type="button" class="copy-btn" data-copy="denniskurnia33@gmail.com"
+                  aria-label="Salin alamat email"><i class="fa-regular fa-copy"></i></button>
+              </li>
+              <li>
+                <i class="fa-brands fa-whatsapp"></i>
+                <div><span class="lbl">WhatsApp</span><a href="https://wa.me/6285748164951" target="_blank"
+                    rel="noopener">+62 857-4816-4951</a></div>
+                <button type="button" class="copy-btn" data-copy="+6285748164951" aria-label="Salin nomor telepon"><i
+                    class="fa-regular fa-copy"></i></button>
+              </li>
+              <li>
+                <i class="fa-brands fa-github"></i>
+                <div><span class="lbl">GitHub</span><a href="https://github.com/dnniskrn12" target="_blank"
+                    rel="noopener">github.com/dnniskrn12</a></div>
+              </li>
+              <li>
+                <i class="fa-solid fa-location-dot"></i>
+                <div><span class="lbl">Lokasi</span><span>Kabupaten Kediri, Jawa Timur</span></div>
+              </li>
+            </ul>
+          </div>
+
+          <form id="contact-form" class="contact-form" novalidate>
+            <div class="field">
+              <label for="f-name">Nama</label>
+              <input id="f-name" type="text" name="user_name" placeholder="Nama Anda" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Email</label>
+              <input id="f-email" type="email" name="user_email" placeholder="nama@email.com" autocomplete="email"
+                required>
+            </div>
+            <div class="field">
+              <label for="f-msg">Pesan</label>
+              <textarea id="f-msg" name="message" rows="5"
+                placeholder="Ceritakan singkat tentang proyek atau kebutuhan Anda" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary magnetic"><i class="fa-solid fa-paper-plane"></i> Kirim lewat
+              email</button>
+            <p class="form-note">Tombol ini membuka aplikasi email Anda dengan pesan yang sudah terisi.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-social">
+        <a href="https://github.com/dnniskrn12" target="_blank" rel="noopener" aria-label="GitHub"><i
+            class="fa-brands fa-github"></i></a>
+        <a href="https://wa.me/6285748164951" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+            class="fa-brands fa-whatsapp"></i></a>
+        <a href="mailto:denniskurnia33@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer-copy">&copy; <span id="year">2026</span> Dennis Ma'rifatul Kurnia | Portofolio</p>
+    </div>
+  </footer>
+
+
+  <button type="button" id="back-to-top" class="to-top" aria-label="Kembali ke atas"><i
+      class="fa-solid fa-chevron-up"></i></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Kursor kustom (hanya aktif di perangkat dengan mouse) -->
+  <div class="cursor-dot" aria-hidden="true"><span></span></div>
+  <div class="cursor-ring" aria-hidden="true"><span class="ring"></span><span class="tag"></span></div>
+
+  <script src="main.js"></script>
+</body>
+
+</html>
